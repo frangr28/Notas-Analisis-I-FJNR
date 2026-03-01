@@ -1,0 +1,116 @@
+\newpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+\markboth{}{} 
+
+
+\begin{tcolorbox}[colback=blue-violet!5!white,colframe=blue-violet!75!black,title=\textbf{Definición}.]
+Dado un conjunto no vacío \(X\). 
+
+\noi Se dice que la función \(\rho: X\times X \to \mathbb{R}^{\geq 0}\) 
+es una \textit{métrica sobre} \(X\) si y sólo si 
+\begin{enumerate}\setlength\itemsep{0em}
+    \item[(A)] \(\forall a, b \in X (\rho(a, b)=0 \Leftrightarrow a=b)\).
+    \item[(B)] \(\forall a, b \in X (\rho(a, b)=\rho(b, a))\).
+    \item[(C)] \(\forall a, b, c \in X(\rho(a, b)\leq \rho(a,c)+\rho(c, b))\).  
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{tcolorbox}[title=Ejemplo]
+    \(d(x, y) := |x-y| = \Biggl\{\begin{array}{ll} x-y &\text{ si } x\geq y \\ y-x &\text{ si } x\leq y\end{array}\)
+\end{tcolorbox}    
+
+\begin{tcolorbox}[colback=blue-violet!5!white,colframe=blue-violet!75!black,title=\textbf{Definición}.]
+    Un \textit{espacio métrico} es un par ordenado \((X, \rho)\), donde \(X\) es un conjunto no vacío y 
+    \(\rho: X\times X \to \mathbb{R}^{\geq 0}\) que cumple (A), (B) y (C).
+\end{tcolorbox} 
+
+\begin{tcolorbox}[title=Ejemplos]
+    \begin{enumerate}\setlength\itemsep{0em}
+        \item \(X=\mathbb{R}\) y \(\rho(a, b)=|a-b|\).
+        \item \(X\) cualquier conjunto y \(\rho(a, b)= \Biggl\{\begin{array}{ll} 0, &a=b \\ 1, &a\neq b\end{array}\) (\textit{Espacio métrico discreto}).
+        \item \(X=\mathbb{R}^{n}\) y \(\rho((x_1, \dots, x_n), (y_1, \dots, y_n))=\displaystyle\sqrt{\sum_{j=1}^{n}(x_{j}-y_{j})^{2}}\).
+        \item Definimos \(\mathcal{C}_{[0, 1]}=\{f: [0, 1]\to\mathbb{R}\mid f \text{ es continua}\}\).
+
+        Si \(f, h \in\mathcal{C}_{[0, 1]}\), \(\rho_{\infty}(f, h)=\sup\{|f(x)-h(x)| : 0\leq x\leq 1\}\) (\textit{métrica infinito}).
+        \item \textit{Espacio métrico de Cantor} 
+        
+        \(X=\text{Fun}(\mathbb{N}, \{0, 1\})=\{f\mid f:\mathbb{N}\to\{0, 1\}\}\), 
+        
+        \(\rho_{C}(f, h)=\Biggl\{\begin{array}{ll} 0, &f=h \\ 2^{-k}, &k=\min\{n\mid f(n)\neq h(n)\}\end{array}\) 
+        \item \textit{Espacio métrico de Baire}
+        
+        \(X=\text{Fun}(\mathbb{N}, \mathbb{N})\), \(\rho_{B}(f, h)=\Biggl\{\begin{array}{ll} 0, &f=h \\ 2^{-k}, &k=\min\{n: f(n)\neq h(n)\}\end{array}\)
+    \end{enumerate}
+\end{tcolorbox}
+
+\begin{tcolorbox}
+    \begin{enumerate}\setlength\itemsep{0em}\setcounter{enumi}{6}
+        \item \textit{Métrica de Gromov-Hausdorff}
+        
+        Sean \(F, H\subseteq\mathbb{R}^{n}\) cerrados. 
+        
+        \(\rho_{GH}(F, H)=\inf\{\varepsilon >0 : \displaystyle \bigcup_{x\in H} B(x, \varepsilon) \text{ y } H\subseteq\bigcup_{y\in F} B(y, \epsilon)\}\) 
+        
+        donde \(B(x, \varepsilon)=\{x\in X \mid \rho_{X}(z, x)<\varepsilon\}\).
+    \end{enumerate}
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=blue-violet!5!white,colframe=blue-violet!75!black,title=\textbf{Definición}.]
+    Sean \((X, \rho_{X})\) y \((Y, \rho_{Y})\) espacios métricos con \(X\subseteq Y\). Se dice que \((X, \rho_{X})\) es \textit{subespacio métrico} de \((Y, \rho_{Y})\) syss
+    si y sólo si, para todos \(a, b\in X\), \(\rho_{X}(a, b)=\rho_{Y}(a, b)\).
+\end{tcolorbox} 
+
+\begin{tcolorbox}[colback=blue-violet!5!white,colframe=blue-violet!75!black,title=\textbf{Definición}.]
+    Sean \((X, \rho_{X})\) y \((Y, \rho_{Y})\) espacios métricos y \(f: X\to Y\). 
+    \begin{itemize}\setlength\itemsep{0em}
+        \item[(A)] \(f\) se llama \textit{encaje (isométrico)} si y sólo si,
+        para cualesquiera \(a, b\in X\), \(\rho_{X}(a, b)=\rho_{Y}(f(a), f(b))\).
+        \item[(B)] \(f\) se llama \textit{isometría} si y sólo si \(f\) es un encaje isométrico y es una función sobreyectiva. 
+    \end{itemize}
+\end{tcolorbox} 
+
+\begin{tcolorbox}[colback=blue!5!white,colframe=blue!75!blue,title=\textbf{Teorema}.]
+Todo encaje isométrico es una función inyectiva.
+\end{tcolorbox}
+
+\begin{tcolorbox}[title=Ejemplos]
+Sean \(X=\mathbb{R}, Y=\mathbb{R}^{2}\),
+
+\(\rho_{X}(a, b)=|a-b|\), \(\rho_{Y}((b_1, b_2), (a_1, a_2))=\sqrt{(b_{1}-a_{1})^{2}+(b_{2}-a_{2})^2}\)
+
+donde \(f: X\to Y\) con \(f(x)=(x, 0)\)
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=blue-violet!5!white,colframe=blue-violet!75!black,title=\textbf{Definición}.]
+    Se dice que una métrica \(\rho_{X}\) sobre \(X\) es \textit{acotada por el real r} 
+    si y sólo si 
+    
+    \(\forall a, b\in X \, \rho_{X}(a, b) \leq r\). 
+\end{tcolorbox} 
+
+\begin{tcolorbox}[colback=blue!5!white,colframe=blue!75!blue,title=\textbf{Teorema}.]
+    Si \((X, \rho_{X})\) es un espacio métrico con \(\rho_{X}\) acotada por \(1\), entonces existe un encaje de \(X\) en \(\text{Fun}(X, [0, 1])\).
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=blue-violet!5!white,colframe=blue-violet!75!black,title=\textbf{Definición}.]
+    Sea \(X\) un espacio métrico, \(a\in X\) y \(r>0\). Se define \textit{la bola abierta con centro en a y radio r} 
+    como el conjunto \(B(a, r)=\{z\in X : \rho_{X}(a, z)<r\}\).
+\end{tcolorbox}
+
+\begin{tcolorbox}[title=Ejemplo]
+    \(X=\mathbb{R}\) con la métrica usual, \(B(a, r)=\{x\in\mathbb{R} : |a-x|<r\}\).
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=blue-violet!5!white,colframe=blue-violet!75!black,title=\textbf{Definición}.]
+    Sea \(X\) un espacio métrico, \(U\subseteq X\) y \(a\in u\).
+\begin{itemize}\setlength\itemsep{0em}
+    \item[(A)] \(a\in U\) se llama \textit{punto interior de U} si y sólo si, existe \(r>0\) tal que \(B(a, r)\subseteq U\).
+    \item[(B)] Se define el \textit{conjunto de puntos interiores de U} como \(\text{Int}(U)\).
+    \item[(C)] \(U\) se llama \textit{abierto} si y sólo si \(\text{Int}(U)=U\).   
+\end{itemize}
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=blue!5!white,colframe=blue!75!blue,title=\textbf{Teorema}.]
+    En todo espacio métrico las bolas abiertas son conjuntos abiertos.
+\end{tcolorbox}
